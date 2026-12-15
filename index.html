@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Missed Call Agent: hear an AI answer your missed calls</title>
-<meta name="description" content="Slide to your trade and press play. An AI agent answers the call you missed, books it and texts you the details.">
+<title>Missed Call Agent: an AI receptionist for the calls you miss</title>
+<meta name="description" content="An AI receptionist answers when you can't, books the job and texts you the details. Slide to your trade and hear it take a call.">
 <meta name="theme-color" content="#020308">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Your missed calls, answered">
-<meta property="og:description" content="Slide to your trade and hear an AI agent take the call you missed.">
+<meta property="og:title" content="Stop losing customers to missed calls">
+<meta property="og:description" content="Slide to your trade and hear an AI receptionist take the call you missed.">
 <meta property="og:image" content="https://janakrathi.github.io/missed-call-demo/og.jpg">
 <meta property="og:url" content="https://janakrathi.github.io/missed-call-demo/">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,11 +40,11 @@ h1,h2,h3,p{margin:0}
 .tag{color:var(--soft);font-size:15px}
 
 .intro{text-align:center;padding-top:clamp(10px,2.6vh,30px)}
-h1{font-weight:500;font-size:clamp(42px,min(6vw,9.4vh),84px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
-.intro p{color:#d5dcf0;font-size:clamp(17px,1.5vw,20px);margin:clamp(10px,1.8vh,18px) auto 0;max-width:38em;text-wrap:balance}
+h1{font-weight:500;font-size:clamp(38px,min(5.3vw,8.2vh),74px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+.intro p{color:#d5dcf0;font-size:clamp(17px,1.5vw,20px);margin:clamp(10px,1.8vh,18px) auto 0;max-width:44em;text-wrap:balance}
 
 /* The trade slider */
-.pick{--tw:22px;max-width:1120px;margin:clamp(14px,2.6vh,28px) auto clamp(14px,2.4vh,26px);padding-inline:58px}
+.pick{--tw:22px;margin:clamp(14px,2.6vh,28px) auto clamp(14px,2.4vh,26px);padding-inline:58px}
 .rail{position:relative;height:44px}
 .rail .track{position:absolute;left:0;right:0;top:21px;height:2px;background:#3a4b80}
 .rail .fill{position:absolute;left:0;top:21px;height:2px;background:#fff;width:calc(var(--tw)/2 + (100% - var(--tw))*var(--p))}
@@ -57,26 +57,51 @@ h1{font-weight:500;font-size:clamp(42px,min(6vw,9.4vh),84px);line-height:1;lette
 .rail input::-moz-range-track{height:44px;background:none}
 .rail input::-moz-range-thumb{width:22px;height:36px;background:#fff;border:0;border-radius:2px;transform:skewX(-24deg)}
 .names{position:relative;height:44px}
-.names button{position:absolute;top:0;height:44px;transform:translateX(-50%);padding:0 10px;background:none;border:0;border-radius:var(--r);color:var(--soft);font-size:16px;white-space:nowrap;transition:color .15s}
+.names button{position:absolute;top:0;height:44px;transform:translateX(-50%);padding:0 6px;background:none;border:0;border-radius:var(--r);color:var(--soft);font-size:16px;white-space:nowrap;transition:color .15s}
 .names button:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
 .names button[aria-pressed=true]{color:#fff;font-weight:600}
 .now{display:none}
 
 /* The call */
-.stage{display:grid;grid-template-columns:minmax(250px,3fr) minmax(0,6fr) minmax(250px,3fr);height:max(404px,calc(100svh - 64px - clamp(330px,41vh,390px)));max-height:600px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.col{display:flex;flex-direction:column;min-width:0;min-height:0;padding:20px}
+.stage{display:grid;grid-template:46px minmax(0,1fr)/286px minmax(0,1fr) 286px;height:max(470px,calc(100svh - 372px));max-height:640px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.steps{grid-column:1/-1;display:flex;margin:0;padding:0 20px;list-style:none;border-bottom:1px solid var(--line);background:#080d1a;gap:14px}
+.steps li{flex:1 1 auto;display:flex;align-items:center;gap:9px;font-size:15px;color:var(--mute);white-space:nowrap}
+.steps li:before{content:"";flex:none;width:7px;height:16px;background:#33437a;transform:skewX(-24deg)}
+.steps li.was{color:var(--soft)}
+.steps li.was:before{background:var(--blue)}
+.steps li.on{color:#fff;font-weight:600}
+.steps li.on:before{background:#fff}
+.stepnow{display:none}
+.col{display:flex;flex-direction:column;min-width:0;min-height:0;padding:18px 20px 20px}
 .col+.col{border-left:1px solid var(--line)}
-.col h2{font-size:15px;font-weight:600;color:var(--soft);display:flex;justify-content:space-between;gap:12px;min-height:22px}
-.time{font:500 15px/1.45 var(--mono);color:#fff}
-.who{font-size:25px;line-height:1.12;letter-spacing:-.02em;margin-top:14px;overflow-wrap:anywhere}
-.when{color:var(--soft);font-size:16px;margin-top:8px}
-.state{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:16px;font-weight:600;min-height:24px}
-.state:before{content:"";flex:none;width:10px;height:16px;background:#6f82bd;transform:skewX(-24deg)}
-.stage[data-state=ringing] .state:before{background:#fff;animation:ring .4s steps(2) infinite}
-.stage[data-state=live] .state:before,.stage[data-state=done] .state:before{background:var(--blue)}
-@keyframes ring{50%{background:#33437a}}
-canvas{display:block;width:100%;flex:1;min-height:34px;max-height:120px;margin:14px 0}
-.act{display:flex;gap:8px;margin-top:auto}
+.col h2{font-size:15px;font-weight:600;color:var(--soft);display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:24px}
+.phone{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center;margin:12px 0;padding:20px 14px 14px;border:2px solid #4a5f9f;border-radius:26px;background:#02040a;overflow:hidden}
+.phone:before{content:"";width:64px;height:6px;border-radius:3px;background:#26345f;flex:none;margin-bottom:12px}
+.plabel{font-size:15px;color:var(--soft)}
+.big,.time{font-size:38px;line-height:1.1;letter-spacing:-.03em;font-weight:500;margin-top:2px;font-variant-numeric:tabular-nums}
+.big.num{font-size:25px;letter-spacing:-.01em;margin-top:6px}
+.state{font-size:16px;color:var(--soft);margin-top:6px;text-wrap:balance}
+canvas{display:block;width:88%;flex:1;min-height:24px;max-height:84px;margin:auto 0}
+.keys{display:none;gap:44px;margin-top:auto;padding-bottom:8px}
+.keys i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#e0383e}
+.keys i+i{background:#1f9d55}
+.keys svg{width:22px;height:22px;fill:#fff}
+.keys i:first-child svg{transform:rotate(135deg)}
+.time,.phone canvas{display:none}
+.stage[data-state=idle] .plabel{margin-top:auto}
+.stage[data-state=idle] .state{margin-bottom:auto;padding-bottom:18px}
+.stage[data-state=idle] .sms{display:none}
+.stage[data-state=live] .big{display:none}
+.stage[data-state=live] .time,.stage[data-state=live] canvas{display:block}
+.stage[data-state=ringing] .keys{display:flex}
+.stage[data-state=ringing] .phone{border-color:#fff;animation:buzz .12s steps(2) infinite}
+@keyframes buzz{from{transform:translateX(-1.5px)}to{transform:translateX(1.5px)}}
+.sms{width:100%;margin-top:auto;padding:10px 12px;border-radius:12px;background:#f5f7fc;color:#0a1020;font-size:15px;line-height:1.35;text-align:left;visibility:hidden}
+.sms b{display:flex;justify-content:space-between;color:#42507c;font-weight:600;font-size:14px;margin-bottom:2px}
+.sms.on{visibility:visible;animation:drop .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes drop{from{transform:translateY(-14px)}}
+.stage[data-state=live] .sms:not(.on),.stage[data-state=ringing] .sms{display:none}
+.act{display:flex;gap:8px}
 .btn{min-height:48px;padding:0 18px;border:0;border-radius:var(--r);background:#fff;color:#05070e;font-weight:600;font-size:17px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .12s,background .12s}
 .btn:hover{transform:translateY(-2px);background:var(--pale)}
 .btn:active{transform:translateY(1px)}
@@ -109,37 +134,52 @@ canvas{display:block;width:100%;flex:1;min-height:34px;max-height:120px;margin:1
 .ask input::placeholder{color:var(--mute);opacity:1}
 .ask .btn{min-height:46px}
 
-dl{margin:14px 0 0}
-dl div{padding:9px 0;border-bottom:1px solid #18213f}
+dl{margin:6px 0 0}
+dl div{position:relative;padding:10px 0 10px 32px;border-bottom:1px solid #18213f}
+dl div:last-child{border:0}
+dl svg{position:absolute;left:0;top:14px;width:20px;height:20px;fill:none;stroke:#7f90c2;stroke-width:1.8}
+dl div.on svg{stroke:#b9c8ff}
 dt{font-size:14px;color:var(--mute)}
-dd{margin:1px 0 0;font-size:17px;line-height:1.3;min-height:22px;color:#7f90c2;overflow-wrap:anywhere}
-dd.on{color:#fff}
-.sms{margin-top:auto;padding:12px 14px;border-radius:var(--r);background:var(--panel2);border:1px solid var(--line);font-size:15px;line-height:1.4;color:var(--mute)}
-.sms b{display:block;color:var(--soft);font-weight:600;font-size:14px;margin-bottom:3px}
-.sms.on{background:#f5f7fc;border-color:#f5f7fc;color:#0a1020}
-.sms.on b{color:#42507c}
+dd{margin:1px 0 0;font-size:17px;line-height:1.28;min-height:22px;color:#7f90c2;overflow-wrap:anywhere}
+.on dd{color:#fff}
+.badge{font-size:14px;line-height:1;padding:5px 8px;border-radius:3px;border:1px solid #34467f;color:var(--soft)}
+.badge.yes{background:var(--blue);border-color:var(--blue);color:#02040a}
+.badge.urgent{background:#fff;border-color:#fff;color:#02040a}
 
 .note{color:var(--soft);font-size:15px;text-align:center;padding:12px 0 22px}
 
 .close{border-top:1px solid var(--line);background:var(--bg);padding:clamp(56px,10vh,112px) 0}
-.close h2{font-weight:500;font-size:clamp(38px,5vw,68px);line-height:1.02;letter-spacing:-.03em;max-width:14em;text-wrap:balance}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);margin:clamp(32px,6vh,60px) 0}
-.three h3{font-size:22px;font-weight:600;letter-spacing:-.01em}
-.three p{color:var(--soft);margin-top:8px;font-size:18px}
-.go{display:flex;flex-wrap:wrap;align-items:center;gap:18px;font-size:20px;max-width:40em}
+.close h2{font-weight:500;font-size:clamp(36px,4.6vw,62px);line-height:1.02;letter-spacing:-.03em;max-width:14em;text-wrap:balance}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,5vh,48px) clamp(24px,4vw,64px);margin-top:clamp(32px,6vh,60px)}
+.facts h3{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.facts p{color:var(--soft);margin-top:8px;font-size:18px}
+
+/* What a missed call costs */
+.cost{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.cost h2+p,#reply,#formNote{color:var(--soft);font-size:19px;margin-top:18px;max-width:30em}
+.sum{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,2.4vw,34px)}
+.sum label{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;font-size:17px;color:var(--soft);margin-bottom:14px}
+.sum output{font-size:21px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.sum input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:grab}
+.sum input::-webkit-slider-runnable-track{height:44px;background:linear-gradient(#3a4b80,#3a4b80) center/100% 2px no-repeat}
+.sum input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:28px;margin-top:8px;background:#fff;border:0;border-radius:2px;transform:skewX(-24deg)}
+.sum input::-moz-range-track{height:2px;background:#3a4b80}
+.sum input::-moz-range-thumb{width:16px;height:28px;background:#fff;border:0;border-radius:2px;transform:skewX(-24deg)}
+.total{border-top:1px solid var(--line);padding-top:18px;color:var(--soft);font-size:17px}
+.total strong{display:block;color:#fff;font-weight:500;font-size:clamp(44px,5vw,68px);line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+.want .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.want .solo{grid-column:1/-1}
+.want form{display:grid;gap:14px}
+.want label{font-size:16px;color:var(--soft);display:grid;gap:6px}
+.want input,.want select{height:50px;padding:0 14px;background:#02040a;border:1px solid #34467f;border-radius:var(--r);font-size:17px;color:#fff;width:100%}
+.want .err{color:#ffb4b4;min-height:1.4em;font-size:16px}
+.want .sent{font-size:24px;line-height:1.3}
+.go{margin-top:26px}
 footer{border-top:1px solid var(--line);background:var(--bg);color:var(--mute);font-size:15px}
 footer .wrap{padding-block:22px}
 
-@media (max-width:1060px){
-  .stage{grid-template-columns:minmax(0,1fr) 270px;height:auto;max-height:none}
-  .col:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 270px;column-gap:40px;border-bottom:1px solid var(--line)}
-  .col:first-child h2,.col:first-child .who,.col:first-child .when,.col:first-child .state{grid-column:1}
-  canvas{grid-column:2;grid-row:1/span 3;height:100%;margin:0;max-height:90px}
-  .act{grid-column:2;grid-row:4;margin:0;align-self:end}
-  .talk{height:500px;border-left:0!important}
-  .sms{margin-top:16px}
-}
-@media (max-width:900px){
+@media (max-width:1240px){
   .pick{padding-inline:0}
   .names{display:none}
   .now{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px}
@@ -147,21 +187,32 @@ footer .wrap{padding-block:22px}
   .now button{width:48px;height:48px;background:var(--panel);border:1px solid #34467f;border-radius:var(--r);display:grid;place-items:center}
   .now button:disabled{opacity:.35;cursor:default}
   .now svg{width:18px;height:18px}
-  .three{grid-template-columns:1fr}
+  .stage{grid-template-columns:262px minmax(0,1fr) 262px}
+}
+@media (max-width:1060px){
+  .stage{grid-template:46px 520px auto/270px minmax(0,1fr);height:auto;max-height:none}
+  .steps{font-size:14px;gap:8px}
+  .steps li{display:none;flex:none}
+  .steps li.on{display:flex}
+  .steps:after{content:attr(data-n);margin-left:auto;align-self:center;color:var(--soft);font-size:15px}
+  .c3{grid-column:1/-1;border-left:0!important;border-top:1px solid var(--line)}
+  dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:20px}
+  .facts{grid-template-columns:1fr 1fr}
+  .cost,.want .wrap{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   .tag{display:none}
-  .stage{grid-template-columns:1fr}
-  .col:first-child{display:flex}
-  canvas{flex:none;height:44px;margin:14px 0}
-  .talk{height:auto;border-bottom:1px solid var(--line)}
-  .log{height:300px;flex:none}
-  .col:last-child{border-left:0}
+  .stage{grid-template:46px auto auto auto/1fr}
+  .phone{height:252px;flex:none}
+  .c2{border-left:0!important;border-top:1px solid var(--line)}
+  .log{height:270px;flex:none}
+  dl{display:block}
+  .facts{grid-template-columns:1fr}
   .chips button{min-height:44px}
   .act .btn{min-height:52px}
-  .go .btn{width:100%}
+  .want .btn{width:100%}
 }
-@media (min-width:1061px) and (max-height:780px){h1{font-size:50px}.intro{padding-top:4px}.intro p{max-width:none;margin-top:8px}.pick{margin-block:6px 8px}.stage{height:max(392px,calc(100svh - 304px))}.col{padding:16px 18px}.talk{padding:0}dd{min-height:20px}dl{margin-top:8px}dl div{padding:6px 0}.chips{gap:6px}.chips button{padding:0 9px}}
+@media (min-width:1061px) and (max-height:780px){h1{font-size:46px}.intro{padding-top:2px}.intro p{max-width:none;margin-top:6px;font-size:18px}.pick{margin-block:2px 4px}.stage{height:max(430px,calc(100svh - 272px))}.col{padding:12px 18px 14px}.talk{padding:0}.talk>h2{padding-block:12px 10px}.phone{margin:8px 0;padding-top:12px}dl{margin-top:2px}dl div{padding-block:7px}dl svg{top:11px}.chips{gap:6px}.chips button{padding:0 9px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -176,8 +227,8 @@ footer .wrap{padding-block:22px}
 
 <main>
   <section class="wrap intro">
-    <h1>Your missed calls, answered</h1>
-    <p>Slide to your trade and press play. An AI agent takes the call, books it and texts you the details.</p>
+    <h1>Stop losing customers to missed calls</h1>
+    <p>An AI receptionist answers when you can't, books the job and texts you the details. Slide to your trade and press play.</p>
     <div class="pick">
       <div class="rail"><div class="track"></div><div class="fill"></div><input id="slide" type="range" min="0" step="0.01" value="0" aria-label="Your trade"></div>
       <div class="names" id="names"></div>
@@ -191,18 +242,23 @@ footer .wrap{padding-block:22px}
 
   <div class="wrap">
     <section class="stage" id="stage" data-state="idle" aria-label="Call demo">
-      <div class="col">
-        <h2>Incoming call<span class="time" id="time">0:00</span></h2>
-        <p class="who" id="you"></p>
-        <p class="when" id="when"></p>
-        <p class="state" id="state" role="status"></p>
-        <canvas id="bars" aria-hidden="true"></canvas>
+      <ol class="steps" id="steps" aria-label="What happens on the call"></ol>
+      <div class="col c1">
+        <h2 id="you"></h2>
+        <div class="phone">
+          <span class="plabel" id="plabel"></span>
+          <span class="big" id="big"></span><span class="time" id="time">0:00</span>
+          <span class="state" id="state" role="status"></span>
+          <canvas id="bars" aria-hidden="true"></canvas>
+          <div class="keys" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.400 11.400 0 0 0 3.600.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1 11.400 11.400 0 0 0 .6 3.600 1 1 0 0 1-.3 1z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.400 11.400 0 0 0 3.600.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1 11.400 11.400 0 0 0 .6 3.600 1 1 0 0 1-.3 1z"/></svg></i></div>
+          <div class="sms" id="sms"><b><span>AI receptionist</span><span>now</span></b><span id="smsText"></span></div>
+        </div>
         <div class="act">
           <button class="btn" id="play" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path id="playIcon" fill="currentColor" d="M2 0l11 7-11 7z"/></svg><span id="playText">Play the call</span></button>
           <button class="btn snd" id="sound" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 7h3l5-4v14l-5-4H2z" fill="currentColor"/><path id="sndOn" d="M13 7v6M17 4v12"/><path id="sndOff" d="m13 7 5 6m0-6-5 6" visibility="hidden"/></svg></button>
         </div>
       </div>
-      <div class="col talk">
+      <div class="col c2 talk">
         <h2>The conversation</h2>
         <div class="log" id="log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
         <div class="ask">
@@ -210,24 +266,59 @@ footer .wrap{padding-block:22px}
           <form id="form" autocomplete="off"><input id="say" maxlength="160" aria-label="Type what a caller would say" placeholder="Be the caller: type anything"><button class="btn" type="submit">Send</button></form>
         </div>
       </div>
-      <div class="col">
-        <h2>What you get</h2>
+      <div class="col c3">
+        <h2>What you get<span class="badge" id="badge"></span></h2>
         <dl id="fields"></dl>
-        <div class="sms" id="sms"><b>Text to your phone</b><span id="smsText"></span></div>
       </div>
     </section>
-    <p class="note">This is a demo: the callers, prices and times are made up. What you type stays in your browser.</p>
+    <p class="note">Simulated calls: no real phone rings, and callers, prices and times are made up. What you type here stays in your browser.</p>
   </div>
+
+  <section class="close" id="cost">
+    <div class="wrap cost">
+      <div>
+        <h2>What missed calls cost you</h2>
+        <p>Put in your own numbers. The starting figures are only examples.</p>
+      </div>
+      <div class="sum">
+        <label>Calls you miss in a week<output id="oCalls"></output><input type="range" id="calls" min="1" max="40" value="8"></label>
+        <label>What one customer is worth<output id="oValue"></output><input type="range" id="value" min="0" max="100" step="0.1" value="40"></label>
+        <label>Missed callers who would have booked<output id="oShare"></output><input type="range" id="share" min="5" max="80" step="5" value="25"></label>
+        <p class="total"><strong id="total"></strong>a year from customers you never hear about</p>
+      </div>
+    </div>
+  </section>
 
   <section class="close">
     <div class="wrap">
-      <h2>How it runs on your phone line</h2>
-      <div class="three">
-        <div><h3>Keep your number</h3><p>You answer as usual. Calls you can't pick up forward to the agent after a few rings.</p></div>
-        <div><h3>Approve every answer</h3><p>Prices, hours and services come from you. When it doesn't know, it takes a message.</p></div>
-        <div><h3>Hear about urgent calls first</h3><p>You decide what counts as urgent, and whose phone rings when it happens.</p></div>
+      <h2>What it will and won't do on your line</h2>
+      <div class="facts">
+        <div><h3>Says it's an AI</h3><p>Every call starts that way, and a caller can ask for a person at any time.</p></div>
+        <div><h3>Sticks to your answers</h3><p>Prices, hours and services come from you. When it doesn't know, it takes a message.</p></div>
+        <div><h3>Flags urgent calls</h3><p>You decide what counts as urgent, and whose phone rings when it happens.</p></div>
+        <div><h3>Keeps your number</h3><p>You answer as usual. Calls you can't pick up forward to it after a few rings.</p></div>
+        <div><h3>Gives no medical or legal advice</h3><p>It books the appointment and leaves the advice to you.</p></div>
+        <div><h3>Holds only what you need</h3><p>You choose which details are saved and for how long. Clinics need a HIPAA agreement in place before going live.</p></div>
       </div>
-      <div class="go"><a class="btn" id="book" hidden>Book a 15-minute call</a><p id="reply">Want one with your own services and hours? Reply to Janak's email or LinkedIn message.</p></div>
+    </div>
+  </section>
+
+  <section class="close want" id="want">
+    <div class="wrap">
+      <div id="wantText">
+        <h2>Hear it with your own prices and hours</h2>
+        <p id="reply">Reply to Janak's email or LinkedIn message, and you'll get a demo set up for your business.</p>
+        <p id="formNote" hidden>Tell Janak about your business. You'll get a demo set up with your services and hours.</p>
+        <p class="go"><a class="btn" id="book" hidden>Book a 15-minute call</a></p>
+      </div>
+      <form id="ask4" hidden>
+        <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
+        <label>Business name<input name="business" autocomplete="organization" required maxlength="120"></label>
+        <label>Trade<select name="trade" id="trade"></select></label>
+        <label>Email or phone<input name="contact" required maxlength="120"></label>
+        <button class="btn" type="submit">Request my demo</button>
+        <p class="err" id="askErr" role="alert"></p>
+      </form>
     </div>
   </section>
 </main>
@@ -263,7 +354,7 @@ footer .wrap{padding-block:22px}
     beam(B, 1, 700, 640, 980, 190, [[0, '#0a1230'], [.4, '#152862'], [1, K]], []);
     beam(F, 2, -120, 1010, 1180, 130, [[0, '#060c20'], [.35, '#1c3484'], [.62, '#2a4ab0'], [1, '#0a1230']], [[.04, 1, .52, 1, '#7f99ff', 3, '38 8 14 8']]);
     beam(F, 3, 800, 1010, 760, 170, [[0, '#0b1534'], [.5, '#2442a0'], [1, '#101d4a']], [[.3, 0, 1, 0, '#8ea5ff', 2], [1, 0, 1, 1, '#b9c8ff', 3, '20 8']]);
-    [[1395, 20, 1318, 196], [1300, 236, 1262, 322], [96, 560, 34, 700]].forEach(function (l) {
+    [[1430, 110, 1392, 194], [96, 560, 34, 700]].forEach(function (l) {
       add(F, 'line', { x1: l[0], y1: l[1], x2: l[2], y2: l[3], stroke: '#a3b5ff', 'stroke-width': 4, 'stroke-dasharray': '24 9 10 9' });
     });
   })();
@@ -315,27 +406,37 @@ footer .wrap{padding-block:22px}
     var n = 36, gap = Math.round(3 * r), bw = Math.max(1, Math.floor((w - gap * (n - 1)) / n)), x0 = Math.floor((w - (bw * n + gap * (n - 1))) / 2);
     for (var i = 0; i < n; i++) {
       var k = Math.abs(i - (n - 1) / 2), v = on ? bins[2 + Math.round(k * 1.5)] / 255 : 0, bh = Math.max(Math.round(3 * r), Math.round(v * h));
-      g2.fillStyle = v > .02 ? (mode === 'ringing' ? '#ffffff' : '#7f99ff') : '#2b3a6b';
+      g2.fillStyle = v > .02 ? '#7f99ff' : '#2b3a6b';
       g2.fillRect(x0 + i * (bw + gap), Math.round((h - bh) / 2), bw, bh);
     }
     if (!calm) requestAnimationFrame(draw);
   }
 
   /* ---------- panels ---------- */
-  var LABEL = { caller: 'Caller', phone: 'Number', need: 'What they need', booked: 'Booked for' };
+  var LABEL = { caller: 'Customer', phone: 'Number', need: 'What they need', booked: 'Booked for', text: 'Text to your phone' };
+  var ICON = { caller: 'M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2.500 18c.8-3.800 3.800-5.500 7.500-5.500s6.700 1.700 7.500 5.500', phone: 'M3 3h4l2 4.500-2.500 1.500a10 10 0 0 0 4.500 4.500L12.500 11 17 13v4a14 14 0 0 1-14-14z', need: 'M12.500 2.500a5 5 0 0 0-5 6.500L2.500 14v3.500H6L11 12.500a5 5 0 0 0 6.500-5L14.500 10 10 5.500z', booked: 'M3 4.500h14V17H3zM3 8.500h14M7 2v4M13 2v4', text: 'M2.500 3.500h15v10H9L5 17v-3.500H2.500z' };
   Object.keys(LABEL).forEach(function (k) {
-    var d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd');
-    a.textContent = LABEL[k]; b.id = 'f-' + k; d.append(a, b); $('fields').appendChild(d);
+    var d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'), ns = 'http://www.w3.org/2000/svg', v = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
+    v.setAttribute('viewBox', '0 0 20 20'); v.setAttribute('aria-hidden', 'true'); p.setAttribute('d', ICON[k]); v.appendChild(p);
+    a.textContent = LABEL[k]; b.id = 'f-' + k; d.append(v, a, b); $('fields').appendChild(d);
   });
-  function put(k, v) { data[k] = v; var e = $('f-' + k); e.textContent = v || 'Waiting'; e.classList.toggle('on', !!v); }
-  function sms(t) { $('sms').classList.toggle('on', !!t); $('smsText').textContent = t || 'Arrives when the call ends.'; }
-  function setState(s, t) { stage.dataset.state = s; $('state').textContent = t; }
+  function put(k, v) { data[k] = v; var e = $('f-' + k); e.textContent = v || 'Waiting'; e.parentNode.classList.toggle('on', !!v); }
+  function badge(t, c) { $('badge').textContent = t; $('badge').className = 'badge ' + (c || ''); }
+  function sms(t) { var b = $('sms'); b.classList.remove('on'); if (t) { void b.offsetWidth; b.classList.add('on'); } $('smsText').textContent = t || ''; put('text', t ? 'Sent' : ''); if (t) steps(6); }
+  var STEPS = ['Customer calls', 'AI answers', 'They explain the problem', 'AI asks the right questions', 'Job gets booked', 'You get a text'], at6 = 0;
+  STEPS.forEach(function (t) { var l = document.createElement('li'); l.textContent = t; $('steps').appendChild(l); });
+  function steps(n) {
+    if (n && n < at6) return; at6 = n;
+    [].forEach.call($('steps').children, function (l, i) { l.className = i + 1 < n || n === 6 ? 'was' : ''; if (i + 1 === n || (!n && !i)) { l.className += ' on'; l.setAttribute('aria-current', 'step'); } else l.removeAttribute('aria-current'); });
+    $('steps').dataset.n = 'Step ' + (n || 1) + ' of 6';
+  }
+  function setState(s, label, big, small) { stage.dataset.state = s; $('plabel').textContent = label; $('big').textContent = big; $('big').className = 'big' + (s === 'ringing' ? ' num' : ''); $('state').textContent = small; }
   function clock() { var s = Math.floor((Date.now() - t0) / 1000); $('time').textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function startClock() { t0 = Date.now(); clearInterval(tick); clock(); tick = setInterval(clock, 250); }
   function setPlay(stop) { $('playText').textContent = stop ? 'Stop' : mode === 'done' ? 'Play it again' : 'Play the call'; $('playIcon').setAttribute('d', stop ? 'M1 1h12v12H1z' : 'M2 0l11 7-11 7z'); }
   function bubble(who, text, dur) {
     var d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'), me = run;
-    d.className = 'line ' + who; b.textContent = who === 'a' ? 'AI agent' : mode === 'ask' ? 'You' : data.caller || 'Caller'; d.append(b, s);
+    d.className = 'line ' + who; b.textContent = who === 'a' ? 'AI receptionist' : mode === 'ask' ? 'You' : data.caller || 'Caller'; d.append(b, s);
     if (!dur || calm) s.textContent = text;
     else {
       var words = text.split(' ');
@@ -346,7 +447,7 @@ footer .wrap{padding-block:22px}
     }
     log.appendChild(d); log.scrollTop = log.scrollHeight;
   }
-  function look() { if (innerWidth <= 640) document.querySelector('.talk').scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); }
+  function look() { if (innerWidth <= 640) stage.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); }
   function chips(list) {
     var c = $('chips'); c.textContent = '';
     list.forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = function () { heard(t); }; c.appendChild(b); });
@@ -354,7 +455,7 @@ footer .wrap{padding-block:22px}
   function usual() { chips(N[cur].ask.map(function (x) { return x.q; }).concat('Book me in', 'Are you a robot?')); }
   function reset() {
     run++; hush(); clearInterval(tick); step = null; offered = false; data = {}; log.textContent = '';
-    Object.keys(LABEL).forEach(function (k) { put(k, ''); }); sms(''); $('time').textContent = '0:00'; $('say').placeholder = 'Be the caller: type anything'; usual();
+    Object.keys(LABEL).forEach(function (k) { put(k, ''); }); at6 = 0; sms(''); steps(0); badge('Waiting'); $('time').textContent = '0:00'; $('say').placeholder = 'Be the caller: type anything'; usual();
   }
 
   /* ---------- choosing a trade ---------- */
@@ -364,10 +465,11 @@ footer .wrap{padding-block:22px}
     paint(); slide.setAttribute('aria-valuetext', n.label); $('nowName').textContent = n.label;
     [].forEach.call($('names').children, function (b, k) { b.setAttribute('aria-pressed', k === cur); });
     $('prev').disabled = cur === 0; $('next').disabled = cur === N.length - 1;
-    $('you').textContent = business || n.you; $('when').textContent = n.when + '. ' + n.why; setState('idle', 'Nobody picks up'); setPlay(false);
+    $('you').textContent = business || n.you; lock('idle', n.why); setPlay(false); $('trade').value = n.label; worth(n.value);
     var o = document.createElement('p'), s = document.createElement('small'); o.className = 'open'; o.textContent = '“' + n.call[1][1] + '”';
-    s.textContent = 'Press play to hear the agent handle this call, or be the caller yourself below.'; o.appendChild(s); log.appendChild(o);
+    s.textContent = 'You can\u2019t pick up. Press play to hear what happens next, or be the caller yourself below.'; o.appendChild(s); log.appendChild(o);
   }
+  function lock(s, small) { var w = N[cur].when.split(', '); setState(s, w[0], w[1], small); }
   function paint() {
     var p = slide.value / (N.length - 1); document.documentElement.style.setProperty('--p', p);
     if (!calm) { $('back').style.transform = 'translate(' + (-p * 110) + 'px,' + (p * 69) + 'px)'; $('front').style.transform = 'translate(' + (p * 170) + 'px,' + (-p * 106) + 'px)'; }
@@ -390,16 +492,16 @@ footer .wrap{padding-block:22px}
   async function playCall() {
     var n = N[cur]; mode = 'ringing'; reset(); var me = run; wake(); setPlay(true); look();
     n.call.forEach(function (l, i) { if (i < 3) load(n.id + '-' + i); });
-    for (var r = 1; r <= 2; r++) { setState('ringing', r === 1 ? 'Ringing' : 'Still ringing'); ring(1.3); await wait(1900); if (me !== run) return; }
-    mode = 'live'; setState('live', 'AI agent picked up'); startClock();
+    for (var r = 1; r <= 2; r++) { setState('ringing', 'Incoming call', n.phone, r === 1 ? 'Ringing' : 'Still ringing. ' + n.why); steps(1); ring(1.3); await wait(1900); if (me !== run) return; }
+    mode = 'live'; setState('live', 'You missed it', '', 'Your AI receptionist picked up'); badge('Listening'); startClock();
     for (var i = 0; i < n.call.length; i++) {
       var l = n.call[i]; if (n.call[i + 2]) load(n.id + '-' + (i + 2));
-      await speak(n.id + '-' + i, l[1], function (dur) { bubble(l[0], l[1], dur); });
+      await speak(n.id + '-' + i, l[1], function (dur) { bubble(l[0], l[1], dur); steps(Math.min(i + 2, 4)); });
       if (me !== run) return;
-      if (l[2]) l[2].split(',').forEach(function (k) { put(k, n[k]); });
+      if (l[2]) l[2].split(',').forEach(function (k) { put(k, n[k]); if (k === 'booked') { steps(5); badge('Booked', 'yes'); } });
       await wait(320); if (me !== run) return;
     }
-    clearInterval(tick); mode = 'done'; setState('done', 'Call ended, booked'); setPlay(false); sms(summary());
+    clearInterval(tick); await wait(700); if (me !== run) return; mode = 'done'; lock('done', 'Call handled while you worked'); setPlay(false); sms(summary());
   }
   function summary() { return 'New ' + N[cur].job + ': ' + data.caller + ', ' + data.phone + '. ' + (data.need ? data.need + '. ' : '') + 'Booked: ' + data.booked + '.'; }
   $('play').onclick = function () { if (mode === 'live' || mode === 'ringing' || mode === 'ask') show(cur); else playCall(); };
@@ -425,14 +527,14 @@ footer .wrap{padding-block:22px}
   }
   function heard(text) {
     text = text.replace(/\s+/g, ' ').trim(); if (!text) return; wake(); var n = N[cur];
-    if (mode !== 'ask') { mode = 'ask'; reset(); setPlay(true); startClock(); setState('live', 'You are the caller'); look(); n.ask.forEach(function (x, i) { load(n.id + '-ask' + i); }); Object.keys(D.shared).forEach(function (k) { load('shared-' + k); }); }
-    bubble('c', text);
+    if (mode !== 'ask') { mode = 'ask'; reset(); setPlay(true); startClock(); setState('live', 'Demo call', '', 'You are the caller'); badge('Listening'); steps(2); look(); n.ask.forEach(function (x, i) { load(n.id + '-ask' + i); }); Object.keys(D.shared).forEach(function (k) { load('shared-' + k); }); }
+    bubble('c', text); steps(3);
     var low = text.toLowerCase().replace(/[‘’]/g, "'"), words = low.replace(/[^a-z0-9'\/ ]/g, ' ').split(/\s+/), best = null, top = 0;
     n.ask.forEach(function (x, i) {
       var s = x.q === text ? 99 : hits(words, low, x.k) * (x.urgent ? 3 : 1); if (s > top) { top = s; best = i; }
     });
     var a = best === null ? null : n.ask[best], isQ = /\?|^(how|what|when|where|why|who|do|does|can|could|is|are|will)\b/.test(low);
-    function answer() { offered = /Shall I book/.test(a.a); if (a.need) put('need', a.need); if (a.urgent) sms(a.need + '. The caller was told what to do. Call back now.'); return say(n.id + '-ask' + best, a.a); }
+    function answer() { offered = /Shall I book/.test(a.a); if (a.need) put('need', a.need); steps(4); if (a.urgent) { badge('Urgent', 'urgent'); sms(a.need + '. Call back now.'); } return say(n.id + '-ask' + best, a.a); }
     if (a && a.urgent) { toBook(null); return answer(); }
     if (step && !(isQ && a)) {
       if (step === 'name') { put('caller', text.replace(/^(hi|hello|hey|yes|sure)[, ]+/i, '').replace(/^(it's|it is|i'm|i am|this is|my name is|my name's)\s+/i, '').replace(/[.!]+$/, '').slice(0, 40)); toBook('phone'); return shared('bookPhone'); }
@@ -440,20 +542,45 @@ footer .wrap{padding-block:22px}
       var plain = function (s) { return s.toLowerCase().replace(/[^a-z0-9]/g, ''); }, order = { first: 0, second: 1, third: 2 };
       var pick = n.slots.filter(function (s) { return plain(s).indexOf(plain(text)) >= 0 && plain(text).length > 1; })[0] || n.slots[order[words.filter(function (w) { return w in order; })[0]]];
       if (!pick) return shared('bookSlot');
-      put('booked', pick); toBook(null); var p = shared('bookDone'); sms(summary()); return p;
+      put('booked', pick); toBook(null); badge('Booked', 'yes'); steps(5); var p = shared('bookDone'); sms(summary()); return p;
     }
-    if (/\b(book|appointment|schedule|reserve)\b/.test(low) || (offered && /^(yes|yeah|yep|sure|ok|okay|please|go ahead)\b/.test(low))) { if (a && a.need && !data.need) put('need', a.need); toBook('name'); return shared('bookName'); }
+    if (/\b(book|appointment|schedule|reserve)\b/.test(low) || (offered && /^(yes|yeah|yep|sure|ok|okay|please|go ahead)\b/.test(low))) { if (a && a.need && !data.need) put('need', a.need); toBook('name'); steps(4); return shared('bookName'); }
     if (/\b(robot|bot|ai|computer|machine|real person|real human)\b/.test(low)) return shared('robot');
     if (a) return answer();
-    if (/\b(human|operator|someone|somebody|manager|owner|receptionist)\b|call me|speak to|talk to/.test(low)) { if (!data.need) put('need', 'Wants a call back'); sms('A caller asked to speak to a person. Please call back.'); return shared('human'); }
+    if (/\b(human|operator|someone|somebody|manager|owner|receptionist)\b|call me|speak to|talk to/.test(low)) { if (!data.need) put('need', 'Wants a call back'); badge('Call back'); sms('A caller asked to speak to a person. Please call back.'); return shared('human'); }
     if (/\b(thanks|thank|bye|goodbye|nope)\b|^no\b|that's all/.test(low)) return shared('thanks');
     if (/^(hi|hello|hey)\b/.test(low) && words.length < 4) return shared('hello');
-    put('need', 'Question: ' + text.slice(0, 80)); sms('A caller had a question I couldn’t answer: “' + text.slice(0, 80) + '” Please call back.'); return shared('unsure');
+    put('need', 'Question: ' + text.slice(0, 80)); badge('Call back'); sms('A caller had a question I couldn’t answer: “' + text.slice(0, 80) + '” Please call back.'); return shared('unsure');
   }
   $('form').onsubmit = function (e) { e.preventDefault(); var v = $('say').value; $('say').value = ''; heard(v); };
 
+  /* ---------- what missed calls cost ---------- */
+  // The slider is curved so $50 jobs and $20,000 jobs both fit: position 0-100 maps to $50-$20,000.
+  function dollars(p) { var v = 50 * Math.pow(400, p / 100), u = v < 500 ? 10 : v < 2000 ? 50 : v < 10000 ? 100 : 500; return Math.round(v / u) * u; }
+  function usd(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+  function worth(v) { $('value').value = (Math.log(v / 50) / Math.log(400) * 100).toFixed(1); tally(); }
+  function tally() {
+    var c = +$('calls').value, v = dollars(+$('value').value), p = +$('share').value;
+    $('oCalls').textContent = c; $('oValue').textContent = usd(v); $('value').setAttribute('aria-valuetext', usd(v)); $('oShare').textContent = p + '%'; $('total').textContent = usd(c * 52 * v * p / 100);
+  }
+  ['calls', 'value', 'share'].forEach(function (k) { $(k).addEventListener('input', tally); });
+
+  /* ---------- request a demo ---------- */
+  N.forEach(function (n) { var o = document.createElement('option'); o.textContent = n.label; $('trade').appendChild(o); });
+  (function () { var o = document.createElement('option'); o.textContent = 'Something else'; $('trade').appendChild(o); })();
+  $('ask4').addEventListener('submit', function (e) {
+    e.preventDefault(); var F = this, b = F.querySelector('button'), v = F.contact.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) && v.replace(/\D/g, '').length < 7) { $('askErr').textContent = 'Please enter a full email address or phone number.'; F.contact.focus(); return; }
+    $('askErr').textContent = ''; b.disabled = true; b.textContent = 'Sending';
+    fetch(D.requestUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: F.name.value, business: F.business.value, trade: F.trade.value, contact: v }) })
+      .then(function (r) { if (!r.ok) throw 0; var p = document.createElement('p'); p.className = 'sent'; p.setAttribute('role', 'status'); p.textContent = 'Got it. Janak will be in touch about your demo.'; F.replaceWith(p); })
+      .catch(function () { b.disabled = false; b.textContent = 'Request my demo'; $('askErr').textContent = 'That did not send. Please try again.'; });
+  });
+
   /* ---------- start ---------- */
   if (/^https:\/\//.test(D.bookingUrl)) { $('book').href = D.bookingUrl; $('book').hidden = false; $('reply').hidden = true; }
+  if (/^https:\/\//.test(D.requestUrl)) { $('ask4').hidden = false; $('formNote').hidden = false; $('reply').hidden = true; } else $('wantText').className = 'solo';
+  if (business) $('ask4').business.value = business;
   if (business) document.title = 'Missed Call Agent for ' + business;
   var want = (params.get('niche') || '').toLowerCase(), at = N.map(function (n) { return n.id; }).indexOf(want);
   show(at < 0 ? 0 : at); draw(); if (calm) addEventListener('resize', draw);
