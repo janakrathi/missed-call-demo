@@ -295,7 +295,7 @@ footer .wrap{padding-block:22px}
   }
   function speak(id, text, onStart) {
     var me = run, quiet = Math.max(1300, text.length * 58);
-    return load(id).then(function (buf) {
+    return Promise.race([load(id), wait(2500)]).then(function (buf) { // slow connection: show the words, skip the voice
       if (me !== run) return;
       if (!buf || ctx.state !== 'running') { onStart(quiet); return wait(quiet); }
       return new Promise(function (done) {
@@ -425,7 +425,7 @@ footer .wrap{padding-block:22px}
   }
   function heard(text) {
     text = text.replace(/\s+/g, ' ').trim(); if (!text) return; wake(); var n = N[cur];
-    if (mode !== 'ask') { mode = 'ask'; reset(); setPlay(true); startClock(); setState('live', 'You are the caller'); look(); }
+    if (mode !== 'ask') { mode = 'ask'; reset(); setPlay(true); startClock(); setState('live', 'You are the caller'); look(); n.ask.forEach(function (x, i) { load(n.id + '-ask' + i); }); Object.keys(D.shared).forEach(function (k) { load('shared-' + k); }); }
     bubble('c', text);
     var low = text.toLowerCase().replace(/[‘’]/g, "'"), words = low.replace(/[^a-z0-9'\/ ]/g, ' ').split(/\s+/), best = null, top = 0;
     n.ask.forEach(function (x, i) {
