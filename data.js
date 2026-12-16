@@ -1,13 +1,6 @@
 // Every call, answer and time on the page. "t" is what the page shows; "say" is what the voice reads when it differs.
 // After changing a line, run tools/make-audio.ps1 so the voice matches the text.
 window.DEMO = {
-  // Paste a booking link (Cal.com, Calendly, Google) here and the "Book a 15-minute call" button appears.
-  bookingUrl: "",
-
-  // Paste a form address here (FormSubmit, Formspree or similar) and the "Request a demo" form appears.
-  // It must accept a JSON POST and answer with a success status.
-  requestUrl: "",
-
   // Lines every agent shares.
   shared: {
     hello: { t: "Hi, you're through to the AI assistant. Ask me anything you'd ask the front desk." },
