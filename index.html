@@ -239,9 +239,10 @@ footer{background:var(--bg);border-top:1px solid var(--line);color:var(--mute);f
 <footer>Demo by Janak Rathi. Voices are AI generated.</footer>
 
 <script src="data.js?v=3"></script>
+<script src="data-uk.js?v=1"></script>
 <script>
 (function () {
-  var D = window.DEMO, N = D.niches, $ = function (id) { return document.getElementById(id); };
+  var place = new URLSearchParams(location.search).get('in'), D = /^uk$/i.test(place || '') ? window.DEMO_UK : window.DEMO, N = D.niches, $ = function (id) { return document.getElementById(id); };
   var calm = matchMedia('(prefers-reduced-motion:reduce)').matches, params = new URLSearchParams(location.search);
   var business = (params.get('name') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
   var cur = -1, run = 0, mode = 'idle', step = null, offered = false, data = {}, t0 = 0, tick = null;
@@ -278,7 +279,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);color:var(--mute);f
   function slideBeams(p) { if (calm) return; $('back').style.transform = 'translate(' + (-200 - p * 60) + 'px,-120px)'; $('front').style.transform = 'translate(' + (60 + p * 110) + 'px,95px)'; }
 
   /* ---------- opening dialogue ---------- */
-  var linked = N.map(function (n) { return n.id; }).indexOf((params.get('niche') || '').toLowerCase());
+  var want = (params.get('niche') || '').toLowerCase(), linked = N.map(function (n) { return n.id; }).indexOf((D.same || {})[want] || want);
   N.forEach(function (n, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = n.label; b.onclick = function () { choose(i); }; $('jobs').appendChild(b); });
   function list() { $('askT').textContent = cur < 0 ? 'Stop losing customers to missed calls' : 'What do you do?'; $('askP').textContent = cur < 0 ? 'What do you do? Pick one to meet your AI receptionist.' : 'Pick one to meet your AI receptionist.'; $('jobs').hidden = false; $('known').hidden = true; }
   function greet() { $('askT').textContent = business || N[linked].you; $('askP').textContent = 'This is who could answer when you miss a call.'; $('jobs').hidden = true; $('known').hidden = false; }
@@ -300,16 +301,17 @@ footer{background:var(--bg);border-top:1px solid var(--line);color:var(--mute);f
   }
   function load(id) {
     if (!ctx) return Promise.resolve(null);
-    return cache[id] || (cache[id] = fetch('audio/' + id + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+    return cache[id] || (cache[id] = fetch('audio/' + (D.prefix || '') + id + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
       .then(function (b) { return new Promise(function (ok, no) { ctx.decodeAudioData(b, ok, no); }); }).catch(function () { delete cache[id]; return null; }));
   }
   function hush() { if (src) { try { src.stop(); } catch (e) {} src = null; } ringNodes.forEach(function (n) { try { n.stop(); } catch (e) {} }); ringNodes = []; }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function ring(sec) {
     if (!ctx) return;
-    [440, 480].forEach(function (f) {
+    (D.ring || [440, 480]).forEach(function (f) {
       var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime; o.frequency.value = f;
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + .02); g.gain.setValueAtTime(.09, t + sec - .03); g.gain.linearRampToValueAtTime(0, t + sec);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + .02); if (D.ring) { g.gain.setValueAtTime(.09, t + .4); g.gain.linearRampToValueAtTime(0, t + .43); g.gain.setValueAtTime(0, t + .6); g.gain.linearRampToValueAtTime(.09, t + .63); sec = 1; } // British phones ring twice
+      g.gain.setValueAtTime(.09, t + sec - .03); g.gain.linearRampToValueAtTime(0, t + sec);
       o.connect(g); g.connect(analyser); o.start(t); o.stop(t + sec); ringNodes.push(o);
     });
   }
@@ -403,7 +405,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);color:var(--mute);f
       return k.indexOf(' ') > 0 ? low.indexOf(k) >= 0 : words.some(function (w) { return w === k || w === k + 's' || w === k + 'es' || w === k + 'ed' || w === k + 'ing'; });
     }).length;
   }
-  function toBook(next) { step = next; hint({ name: 'Any name will do', phone: 'Like 555 555 0123', slot: 'Or type a day' }[next]); picks(next === 'slot' ? N[cur].slots : []); }
+  function toBook(next) { step = next; hint({ name: 'Any name will do', phone: D.phoneHint || 'Like 555 555 0123', slot: 'Or type a day' }[next]); picks(next === 'slot' ? N[cur].slots : []); }
   function heard(text) {
     text = text.replace(/\s+/g, ' ').trim(); if (!text || mode !== 'try') return; var n = N[cur]; bubble('c', text); if (step !== 'slot') picks();
     var low = text.toLowerCase().replace(/[‘’]/g, "'"), words = low.replace(/[^a-z0-9'\/ ]/g, ' ').split(/\s+/), best = null, top = 0;
@@ -435,7 +437,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);color:var(--mute);f
   /* ---------- what missed calls cost ---------- */
   // Curved so $50 jobs and $20,000 jobs both fit on one slider: position 0-100 maps to $50-$20,000.
   function dollars(p) { var v = 50 * Math.pow(400, p / 100), u = v < 500 ? 10 : v < 2000 ? 50 : v < 10000 ? 100 : 500; return Math.round(v / u) * u; }
-  function usd(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+  function usd(v) { return (D.money || '$') + Math.round(v).toLocaleString(D.locale || 'en-US'); }
   function worth(v) { $('value').value = (Math.log(v / 50) / Math.log(400) * 100).toFixed(1); tally(); }
   function tally() {
     var c = +$('calls').value, v = dollars(+$('value').value), p = +$('share').value;
