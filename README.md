@@ -2,7 +2,7 @@
 
 A static page that asks what a business owner does, then shows their AI receptionist taking a call they missed.
 
-Live: https://janakrathi.github.io/missed-call-demo/
+Live: https://janakrathi.com/missed-call-demo/
 
 - `?niche=` opens a trade: `plumbing`, `electrical`, `hvac`, `auto-repair`, `cleaning`, `real-estate`, `salon`, `dental`, `chiropractic`, `medspa`, `family-law`, `estate-law`
 - `&name=` shows a business name, for example `?niche=plumbing&name=Your+Company`
